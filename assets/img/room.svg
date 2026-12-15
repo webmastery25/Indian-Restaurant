@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900"><defs><linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9d6b4"/><stop offset="1" stop-color="#c79e6a"/></linearGradient>
+     <linearGradient id="archglow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a3a1c"/><stop offset="1" stop-color="#3a1a0c"/></linearGradient>
+     <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a5502a"/><stop offset="1" stop-color="#6e2f14"/></linearGradient>
+     <radialGradient id="lampglow"><stop offset="0" stop-color="#ffd890" stop-opacity=".75"/><stop offset="1" stop-color="#ffd890" stop-opacity="0"/></radialGradient></defs><rect width="1600" height="900" fill="url(#wall)"/>
+     
+    <path d="M140 760 L 140 330 A 130 130 0 0 1 400 330 L 400 760 Z" fill="url(#archglow)"/>
+    <path d="M140 760 L 140 330 A 130 130 0 0 1 400 330 L 400 760" fill="none" stroke="#c9a46a" stroke-width="6" opacity=".5"/>
+    <path d="M520 760 L 520 330 A 130 130 0 0 1 780 330 L 780 760 Z" fill="url(#archglow)"/>
+    <path d="M520 760 L 520 330 A 130 130 0 0 1 780 330 L 780 760" fill="none" stroke="#c9a46a" stroke-width="6" opacity=".5"/>
+    <path d="M900 760 L 900 330 A 130 130 0 0 1 1160 330 L 1160 760 Z" fill="url(#archglow)"/>
+    <path d="M900 760 L 900 330 A 130 130 0 0 1 1160 330 L 1160 760" fill="none" stroke="#c9a46a" stroke-width="6" opacity=".5"/>
+    <path d="M1280 760 L 1280 330 A 130 130 0 0 1 1540 330 L 1540 760 Z" fill="url(#archglow)"/>
+    <path d="M1280 760 L 1280 330 A 130 130 0 0 1 1540 330 L 1540 760" fill="none" stroke="#c9a46a" stroke-width="6" opacity=".5"/>
+     <rect y="700" width="1600" height="200" fill="url(#floor)"/>
+     <path d="M140 690 L 1460 690 L 1540 760 L 60 760 Z" fill="#6b4422"/>
+     <rect x="60" y="760" width="1480" height="22" fill="#4a2d14"/>
+     <ellipse cx="200" cy="722" rx="44" ry="13" fill="#fbf3e6"/><ellipse cx="200" cy="722" rx="44" ry="13" fill="none" stroke="#1f3a8f" stroke-width="2"/><ellipse cx="335" cy="722" rx="44" ry="13" fill="#fbf3e6"/><ellipse cx="335" cy="722" rx="44" ry="13" fill="none" stroke="#1f3a8f" stroke-width="2"/><ellipse cx="470" cy="722" rx="44" ry="13" fill="#fbf3e6"/><ellipse cx="470" cy="722" rx="44" ry="13" fill="none" stroke="#1f3a8f" stroke-width="2"/><ellipse cx="605" cy="722" rx="44" ry="13" fill="#fbf3e6"/><ellipse cx="605" cy="722" rx="44" ry="13" fill="none" stroke="#1f3a8f" stroke-width="2"/><ellipse cx="740" cy="722" rx="44" ry="13" fill="#fbf3e6"/><ellipse cx="740" cy="722" rx="44" ry="13" fill="none" stroke="#1f3a8f" stroke-width="2"/><ellipse cx="875" cy="722" rx="44" ry="13" fill="#fbf3e6"/><ellipse cx="875" cy="722" rx="44" ry="13" fill="none" stroke="#1f3a8f" stroke-width="2"/><ellipse cx="1010" cy="722" rx="44" ry="13" fill="#fbf3e6"/><ellipse cx="1010" cy="722" rx="44" ry="13" fill="none" stroke="#1f3a8f" stroke-width="2"/><ellipse cx="1145" cy="722" rx="44" ry="13" fill="#fbf3e6"/><ellipse cx="1145" cy="722" rx="44" ry="13" fill="none" stroke="#1f3a8f" stroke-width="2"/><ellipse cx="1280" cy="722" rx="44" ry="13" fill="#fbf3e6"/><ellipse cx="1280" cy="722" rx="44" ry="13" fill="none" stroke="#1f3a8f" stroke-width="2"/><ellipse cx="1415" cy="722" rx="44" ry="13" fill="#fbf3e6"/><ellipse cx="1415" cy="722" rx="44" ry="13" fill="none" stroke="#1f3a8f" stroke-width="2"/>
+     <rect x="290" y="690" width="8" height="20" fill="#fff4d6"/><circle cx="294" cy="684" r="7" fill="#ffd27a"/><rect x="500" y="690" width="8" height="20" fill="#fff4d6"/><circle cx="504" cy="684" r="7" fill="#ffd27a"/><rect x="710" y="690" width="8" height="20" fill="#fff4d6"/><circle cx="714" cy="684" r="7" fill="#ffd27a"/><rect x="920" y="690" width="8" height="20" fill="#fff4d6"/><circle cx="924" cy="684" r="7" fill="#ffd27a"/><rect x="1130" y="690" width="8" height="20" fill="#fff4d6"/><circle cx="1134" cy="684" r="7" fill="#ffd27a"/><rect x="1340" y="690" width="8" height="20" fill="#fff4d6"/><circle cx="1344" cy="684" r="7" fill="#ffd27a"/>
+     <line x1="400" y1="0" x2="400" y2="200" stroke="#3a2614" stroke-width="3"/>
+    <circle cx="400" cy="230" r="150" fill="url(#lampglow)"/>
+    <path d="M364 230 Q 400 174 436 230 Z" fill="#b8893b"/><line x1="800" y1="0" x2="800" y2="200" stroke="#3a2614" stroke-width="3"/>
+    <circle cx="800" cy="230" r="150" fill="url(#lampglow)"/>
+    <path d="M764 230 Q 800 174 836 230 Z" fill="#b8893b"/><line x1="1200" y1="0" x2="1200" y2="200" stroke="#3a2614" stroke-width="3"/>
+    <circle cx="1200" cy="230" r="150" fill="url(#lampglow)"/>
+    <path d="M1164 230 Q 1200 174 1236 230 Z" fill="#b8893b"/></svg>

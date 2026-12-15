@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAAS — Intro Preloader</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+<!-- =========================================================
+     RAAS INTRO — star anise preloader with loading % + paper tear
+     Copy 1) this <style>, 2) the markup block, 3) the <script>
+     into your page. Everything is prefixed "tl-" so it won't
+     clash with your site's styles.
+     ========================================================= -->
+<style>
+.tl-loader{
+  --tl-dark:#170b07; --tl-dark-2:#2a120a; --tl-glow:rgba(255,128,48,.38);
+  --tl-cream:#f6ecdc; --tl-paper:#fbf4e8; --tl-saffron:#d9822b;
+  position:fixed;inset:0;z-index:9999;pointer-events:none;overflow:hidden;
+}
+.tl-loader *{box-sizing:border-box;margin:0;padding:0}
+.tl-loader.is-done{display:none}
+html.tl-is-loading, html.tl-is-loading body{overflow:hidden;height:100%}
+
+.tl-half{position:absolute;inset:-4vh -4vw;transition:transform 1.15s cubic-bezier(.75,0,.2,1);will-change:transform}
+.tl-paper,.tl-dark{position:absolute;inset:0}
+.tl-paper{
+  background:radial-gradient(circle at 30% 20%, rgba(255,255,255,.9), transparent 60%), var(--tl-paper);
+  opacity:0;transition:opacity .2s ease;filter:drop-shadow(0 0 2px rgba(80,40,20,.35));
+}
+.tl-dark{
+  background:radial-gradient(ellipse 45% 50% at 50% 50%, #4a1d0d 0%, var(--tl-dark-2) 38%, var(--tl-dark) 75%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;
+}
+
+/* star anise */
+.tl-anise-wrap{position:relative;width:min(30vw,240px);aspect-ratio:1}
+.tl-anise-wrap::before{
+  content:"";position:absolute;inset:-60%;
+  background:radial-gradient(circle, var(--tl-glow) 0%, transparent 60%);
+  animation:tlGlow 2.4s ease-in-out infinite;
+}
+.tl-anise{
+  position:relative;width:100%;height:100%;
+  opacity:0;transform:scale(.9);
+  animation:tlAniseIn 1.1s cubic-bezier(.2,.8,.2,1) .15s forwards;
+  filter:drop-shadow(0 0 18px rgba(255,120,40,.45)) drop-shadow(0 10px 25px rgba(0,0,0,.6));
+}
+.tl-anise > *{display:block;width:100%;height:100%;object-fit:contain;animation:tlSpin 10s linear infinite;will-change:transform}
+.tl-anise.is-settling > *{animation:none;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+
+/* loading % + bar */
+.tl-progress{display:flex;flex-direction:column;align-items:center;gap:12px;opacity:0;animation:tlFadeUp .7s ease .45s forwards}
+.tl-pct{
+  font-family:'Anton',Impact,sans-serif;font-size:clamp(44px,5vw,72px);line-height:1;color:var(--tl-cream);
+  min-width:3.2ch;text-align:center;letter-spacing:.02em;text-shadow:0 0 24px rgba(255,140,60,.35);
+}
+.tl-pct small{font-size:.38em;vertical-align:top;margin-left:2px;color:var(--tl-saffron)}
+.tl-bar{position:relative;width:min(240px,56vw);height:2px;background:rgba(246,236,220,.14);border-radius:2px;overflow:hidden}
+.tl-bar i{
+  position:absolute;inset:0;transform-origin:left center;transform:scaleX(0);
+  background:linear-gradient(90deg,#b8561f,var(--tl-saffron),#ffd08a);box-shadow:0 0 10px rgba(255,160,70,.8);
+}
+.tl-brand{
+  font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:.45em;text-transform:uppercase;
+  color:rgba(246,236,220,.55);opacity:0;animation:tlFadeUp .8s ease .7s forwards;
+}
+
+/* crack / open */
+.tl-loader.is-cracked .tl-paper{opacity:1}
+.tl-loader.is-cracked .tl-half{transition-duration:.28s;transition-timing-function:cubic-bezier(.3,1.4,.5,1)}
+.tl-loader.is-open .tl-half{transition-duration:1.15s;transition-timing-function:cubic-bezier(.75,0,.2,1)}
+
+@keyframes tlAniseIn{to{opacity:1;transform:scale(1)}}
+@keyframes tlSpin{to{transform:rotate(360deg)}}
+@keyframes tlGlow{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes tlFadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+@media (prefers-reduced-motion:reduce){
+  .tl-half{transition:none!important}
+  .tl-anise,.tl-anise > *,.tl-anise-wrap::before{animation:none!important;opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ RAAS INTRO MARKUP (first thing inside <body>) ============ -->
+<script>document.documentElement.classList.add('tl-is-loading')</script>
+<div class="tl-loader" id="tlLoader" aria-hidden="true"></div>
+<template id="tlScene">
+  <div class="tl-anise-wrap"><div class="tl-anise" data-tl-anise></div></div>
+  <div class="tl-progress">
+    <div class="tl-pct"><span data-tl-pct>0</span><small>%</small></div>
+    <div class="tl-bar"><i data-tl-bar></i></div>
+  </div>
+  <div class="tl-brand" data-tl-brand></div>
+</template>
+<!-- ============ /RAAS INTRO MARKUP ============ -->
+
+
+<!-- 👉 Your website content goes here (the intro tears open to reveal it) -->
+
+
+<!-- ============ RAAS INTRO SCRIPT (end of <body>) ============ -->
+<script>
+(function(){
+  /* ---- settings ---- */
+  const INTRO = {
+    tagline:   'RAAS · Indian Kitchen',
+    aniseImage:'images/star-anise.png',          // optional — falls back to the built-in drawing
+    minHold:   1600,                              // ms — shortest time the loader shows
+    maxHold:   3800,                              // ms — longest it waits for the page
+    crackHold: 380                                // ms — pause on the thin crack before tearing
+  };
+
+  const loader=document.getElementById('tlLoader');
+  const tpl=document.getElementById('tlScene');
+  if(!loader || !tpl) return;
+  const horizontal=window.matchMedia('(max-width:767px)').matches;   // mobile tears top/bottom
+  const reduced=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const wait=ms=>new Promise(r=>setTimeout(r,ms));
+  const t0=performance.now();
+
+  /* ---- track the page's own images for the % ---- */
+  const ASSETS={total:0,done:0};
+  function track(img){
+    if(img.complete) return img;
+    ASSETS.total++;
+    const end=()=>{ ASSETS.done++; img.removeEventListener('load',end); img.removeEventListener('error',end); };
+    img.addEventListener('load',end); img.addEventListener('error',end);
+    return img;
+  }
+  Array.from(document.images).forEach(track);
+
+  /* ---- star anise drawing ---- */
+  let aid=0;
+  function aniseSVG(){
+    const id='tla'+(++aid); let pods='';
+    for(let i=0;i<8;i++){
+      pods+=`<g transform="rotate(${i*45})">
+        <path d="M0,-8 C24,-22 22,-72 0,-95 C-22,-72 -24,-22 0,-8Z" fill="url(#${id}p)" stroke="rgba(255,170,100,.55)" stroke-width="1.2"/>
+        <path d="M0,-24 C9,-42 8,-68 0,-83 C-8,-68 -9,-42 0,-24Z" fill="#2a0c04"/>
+        <ellipse cx="0" cy="-52" rx="5.5" ry="11" fill="url(#${id}s)"/></g>`;
+    }
+    return `<svg viewBox="-100 -100 200 200" xmlns="http://www.w3.org/2000/svg"><defs>
+      <radialGradient id="${id}p" cx="0" cy="-40" r="70" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#a5502a"/><stop offset=".55" stop-color="#6b2410"/><stop offset="1" stop-color="#3a1206"/></radialGradient>
+      <radialGradient id="${id}s" cx="-2" cy="-56" r="10" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f0c27a"/><stop offset="1" stop-color="#9a5a22"/></radialGradient>
+      </defs>${pods}<circle r="11" fill="#4a170a" stroke="rgba(255,170,100,.5)" stroke-width="1"/><circle r="4" fill="#2a0c04"/></svg>`;
+  }
+  function aniseInto(el){
+    if(INTRO.aniseImage){
+      const img=track(new Image()); img.alt=''; img.src=INTRO.aniseImage;
+      img.onerror=()=>{ el.innerHTML=aniseSVG(); };
+      el.appendChild(img);
+    } else el.innerHTML=aniseSVG();
+  }
+
+  /* ---- jagged tear ---- */
+  function tearLine(n=34, amp=14){
+    const pts=[];
+    for(let i=0;i<=n;i++){
+      let off=(Math.random()*2-1)*amp;
+      if(Math.random()<.18) off*=1.9;
+      pts.push({t:(i/n*100).toFixed(2), off:+off.toFixed(1), fib:+(3+Math.random()*7).toFixed(1)});
+    }
+    return pts;
+  }
+  const P=(t,o)=> horizontal ? `${t}% calc(50% + ${o}px)` : `calc(50% + ${o}px) ${t}%`;
+  function buildClip(pts, side, paper){
+    const line=pts.map(p=>P(p.t, paper ? (side==='a' ? p.off+p.fib : p.off-p.fib) : p.off)).join(',');
+    if(!horizontal) return side==='a' ? `polygon(0% 0%, ${line}, 0% 100%)` : `polygon(100% 0%, ${line}, 100% 100%)`;
+    return side==='a' ? `polygon(0% 0%, ${line}, 100% 0%)` : `polygon(0% 100%, ${line}, 100% 100%)`;
+  }
+  const pts=tearLine(), halves={};
+  ['a','b'].forEach(side=>{
+    const half=document.createElement('div'); half.className='tl-half';
+    const paper=document.createElement('div'); paper.className='tl-paper'; paper.style.clipPath=buildClip(pts,side,true);
+    const dark=document.createElement('div'); dark.className='tl-dark'; dark.style.clipPath=buildClip(pts,side,false);
+    dark.appendChild(tpl.content.cloneNode(true));
+    aniseInto(dark.querySelector('[data-tl-anise]'));
+    dark.querySelector('[data-tl-brand]').textContent=INTRO.tagline;
+    half.append(paper,dark); loader.appendChild(half); halves[side]=half;
+  });
+  function move(side, px, pct, rot){
+    const s = side==='a' ? -1 : 1, ax = horizontal ? 'Y' : 'X';
+    halves[side].style.transform=`translate${ax}(calc(${s*pct}% + ${s*px}px)) rotate(${s*rot}deg)`;
+  }
+
+  /* ---- loading % + bar ---- */
+  let pageIsReady=false;
+  Promise.all([
+    new Promise(r=> document.readyState==='complete' ? r() : window.addEventListener('load',r,{once:true})),
+    document.fonts ? document.fonts.ready : Promise.resolve()
+  ]).then(()=>pageIsReady=true);
+  const pctEls=[...loader.querySelectorAll('[data-tl-pct]')];
+  const barEls=[...loader.querySelectorAll('[data-tl-bar]')];
+  let shown=0;
+  function runProgress(){
+    return new Promise(resolve=>{
+      (function tick(){
+        const elapsed=performance.now()-t0;
+        const timeR=Math.min(elapsed/INTRO.minHold,1);
+        const assetR=ASSETS.total ? ASSETS.done/ASSETS.total : 1;
+        let target=Math.min(timeR*.55 + assetR*.45, .96);               // hold below 100 until ready
+        if((pageIsReady && timeR>=1) || elapsed>=INTRO.maxHold) target=1;
+        shown += (target-shown) * (target===1 ? .14 : .06);
+        if(target===1 && shown>.995) shown=1;
+        const n=Math.round(shown*100);
+        pctEls.forEach(el=>el.textContent=n);
+        barEls.forEach(el=>el.style.transform=`scaleX(${shown})`);
+        shown===1 ? resolve() : requestAnimationFrame(tick);
+      })();
+    });
+  }
+
+  /* ---- stop the spin on a point of the star ---- */
+  function settleAnise(){
+    const spins=[...loader.querySelectorAll('[data-tl-anise] > *')];
+    if(!spins.length) return 0;
+    const m=getComputedStyle(spins[0]).transform; let angle=0;
+    if(m && m!=='none'){ const v=m.match(/matrix\(([^)]+)\)/)[1].split(',').map(Number); angle=Math.atan2(v[1],v[0])*180/Math.PI; }
+    if(angle<0) angle+=360;
+    const target=Math.ceil((angle+20)/45)*45;
+    loader.querySelectorAll('[data-tl-anise]').forEach(a=>a.classList.add('is-settling'));
+    spins.forEach(el=>el.style.transform=`rotate(${angle}deg)`);
+    void spins[0].offsetWidth;
+    spins.forEach(el=>el.style.transform=`rotate(${target}deg)`);
+    return 900;
+  }
+
+  function finish(){
+    loader.classList.add('is-done');
+    document.documentElement.classList.remove('tl-is-loading');
+    document.body.classList.add('tl-intro-done');
+    window.dispatchEvent(new Event('raas:introdone'));   // start your hero animations on this
+  }
+
+  (async function run(){
+    await runProgress();
+    await wait(reduced ? 200 : settleAnise());
+    if(reduced){ loader.style.transition='opacity .5s'; loader.style.opacity=0; await wait(500); return finish(); }
+    loader.classList.add('is-cracked');
+    ['a','b'].forEach(s=>move(s,9,0,0));
+    await wait(INTRO.crackHold);
+    loader.classList.remove('is-cracked'); loader.classList.add('is-open');
+    ['a','b'].forEach(s=>move(s,0,110,2.2));
+    await wait(1200);
+    finish();
+  })();
+})();
+</script>
+<!-- ============ /RAAS INTRO SCRIPT ============ -->
+</body>
+</html>
